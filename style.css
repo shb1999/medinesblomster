@@ -2,8 +2,8 @@
 /* FARVER OG GENERELT DESIGN */
 
 :root {
-    --beige: #F5EDE5;
-    --groen: #4F6243;
+    --beige: #F4ECE4;
+    --groen: #506042;
     --moerk-groen: #354A32;
     --lys-beige: #EFE6D4;
 }
@@ -22,6 +22,10 @@ body {
     font-family: Arial, sans-serif;
     background-color: var(--beige);
     color: #111;
+}
+
+button {
+    font-family: inherit;
 }
 
 h2 {
@@ -46,10 +50,14 @@ h2 {
 }
 
 
-/* VELKOMST */
+/* VELKOMST OG BILLEDKARUSSEL */
 
 .hero {
+    position: relative;
+
     min-height: 550px;
+
+    --hero-billede: url("billeder/velkommenbaggrund.png");
 
     background-image:
             linear-gradient(
@@ -57,7 +65,7 @@ h2 {
                     rgba(0, 0, 0, 0.55),
                     rgba(0, 0, 0, 0.05)
             ),
-            url("billeder/velkommenbaggrund.png");
+            var(--hero-billede);
 
     background-size: cover;
     background-position: center;
@@ -65,7 +73,7 @@ h2 {
     display: flex;
     align-items: center;
 
-    padding: 70px 8%;
+    padding: 70px max(8%, 65px) 90px;
 }
 
 .hero-tekst {
@@ -83,6 +91,101 @@ h2 {
     font-size: 30px;
     line-height: 1.3;
     margin-bottom: 35px;
+}
+
+
+/* PILE TIL BILLEDKARUSSEL */
+
+.karussel-pil {
+    position: absolute;
+
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 45px;
+    height: 45px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: var(--beige);
+    color: var(--groen);
+
+    border: none;
+    border-radius: 50%;
+
+    font-size: 24px;
+    cursor: pointer;
+
+    z-index: 2;
+}
+
+.forrige {
+    left: 20px;
+}
+
+.naeste {
+    right: 20px;
+}
+
+.karussel-pil:hover {
+    background-color: var(--groen);
+    color: white;
+}
+
+
+/* PRIKKER TIL BILLEDKARUSSEL */
+
+.karussel-prikker {
+    position: absolute;
+
+    bottom: 35px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.prik {
+    width: 26px;
+    height: 26px;
+
+    background-color: transparent;
+    border: none;
+    border-radius: 50%;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+}
+
+.prik::before {
+    content: "";
+
+    width: 16px;
+    height: 16px;
+
+    background-color: var(--beige);
+    border-radius: 50%;
+
+    opacity: 0.65;
+}
+
+.prik.aktiv::before {
+    background-color: white;
+    opacity: 1;
+
+    box-shadow: 0 0 0 2px var(--groen);
+}
+
+.prik:hover::before {
+    opacity: 1;
 }
 
 
@@ -115,8 +218,13 @@ h2 {
     background-color: var(--moerk-groen);
 }
 
+
+/* FOKUSMARKERING TIL TASTATURNAVIGATION */
+
 .find-knap:focus-visible,
 .send-knap:focus-visible,
+.karussel-pil:focus-visible,
+.prik:focus-visible,
 a:focus-visible {
     outline: 3px solid #D7B978;
     outline-offset: 4px;
@@ -457,6 +565,9 @@ a:focus-visible {
         width: 450px;
     }
 
+
+    /* VELKOMST */
+
     .hero h1 {
         font-size: 44px;
     }
@@ -464,6 +575,26 @@ a:focus-visible {
     .hero p {
         font-size: 24px;
     }
+
+
+    /* BILLEDKARUSSEL */
+
+    .karussel-pil {
+        width: 38px;
+        height: 38px;
+        font-size: 20px;
+    }
+
+    .forrige {
+        left: 12px;
+    }
+
+    .naeste {
+        right: 12px;
+    }
+
+
+    /* BLOMSTER */
 
     .beskrivelse {
         font-size: 20px;
@@ -477,6 +608,9 @@ a:focus-visible {
         height: 220px;
     }
 
+
+    /* OM OS */
+
     .om-indhold {
         gap: 30px;
     }
@@ -488,6 +622,9 @@ a:focus-visible {
     .om-tekst p {
         font-size: 17px;
     }
+
+
+    /* KONTAKT */
 
     .kontakt-grid {
         gap: 20px;
@@ -505,6 +642,9 @@ a:focus-visible {
     .kontakt-kort a {
         font-size: 14px;
     }
+
+
+    /* FOOTER */
 
     .footer-logo {
         width: 300px;
@@ -540,7 +680,7 @@ a:focus-visible {
 
     .hero {
         min-height: 440px;
-        padding: 50px 6%;
+        padding: 50px 48px 80px;
 
         background-position: center;
     }
@@ -560,6 +700,38 @@ a:focus-visible {
 
     .find-knap i {
         font-size: 22px;
+    }
+
+
+    /* BILLEDKARUSSEL */
+
+    .karussel-pil {
+        width: 34px;
+        height: 34px;
+        font-size: 17px;
+    }
+
+    .forrige {
+        left: 7px;
+    }
+
+    .naeste {
+        right: 7px;
+    }
+
+    .karussel-prikker {
+        bottom: 25px;
+        gap: 3px;
+    }
+
+    .prik {
+        width: 24px;
+        height: 24px;
+    }
+
+    .prik::before {
+        width: 12px;
+        height: 12px;
     }
 
 
@@ -689,9 +861,34 @@ a:focus-visible {
 }
 
 
+/* EKSTRA SMÅ MOBILSKÆRME */
+
+@media (max-width: 380px) {
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 18px;
+    }
+
+    .find-knap {
+        font-size: 14px;
+        padding: 12px 15px;
+        gap: 8px;
+    }
+
+    .find-knap i {
+        font-size: 18px;
+    }
+}
+
+
 /* MINDRE ANIMATION HVIS BRUGEREN ØNSKER DET */
 
 @media (prefers-reduced-motion: reduce) {
+
     html {
         scroll-behavior: auto;
     }

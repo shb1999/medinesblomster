@@ -12,32 +12,50 @@
         content="Medine's Blomster - din lokale blomsterbutik i Lillerød.">
 
   <!-- FONT AWESOME IKONBIBLIOTEK -->
+
   <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <!-- VORES CSS -->
+
   <link rel="stylesheet" href="style.css">
 
   <!-- VORES JAVASCRIPT -->
+
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
 <!-- HEADER -->
+
 <header class="header">
 
-  <img src="billeder/logotiltopbund.png"
+  <img src="billeder/nyelogo.png"
        alt="Medine's Blomster logo"
        class="logo">
 
 </header>
 
-
 <main>
 
-  <!-- VELKOMST -->
-  <section class="hero">
+  <!-- VELKOMST OG BILLEDKARUSSEL -->
+
+  <section class="hero" aria-label="Velkomst og billedkarussel">
+
+    <!-- VENSTRE PIL -->
+
+    <button class="karussel-pil forrige"
+            id="forrige-billede"
+            type="button"
+            aria-label="Forrige billede">
+
+      <i class="fa-solid fa-arrow-left"
+         aria-hidden="true"></i>
+
+    </button>
+
+    <!-- VELKOMSTTEKST -->
 
     <div class="hero-tekst">
 
@@ -52,6 +70,7 @@
       </p>
 
       <!-- KNAP DER SCROLLER TIL KONTAKT -->
+
       <button class="find-knap"
               id="find-os-knap"
               type="button">
@@ -68,10 +87,50 @@
 
     </div>
 
+    <!-- HØJRE PIL -->
+
+    <button class="karussel-pil naeste"
+            id="naeste-billede"
+            type="button"
+            aria-label="Næste billede">
+
+      <i class="fa-solid fa-arrow-right"
+         aria-hidden="true"></i>
+
+    </button>
+
+    <!-- PRIKKER TIL BILLEDKARUSSEL -->
+
+    <div class="karussel-prikker">
+
+      <button class="prik aktiv"
+              type="button"
+              aria-label="Vis billede 1"
+              aria-current="true"></button>
+
+      <button class="prik"
+              type="button"
+              aria-label="Vis billede 2"></button>
+
+      <button class="prik"
+              type="button"
+              aria-label="Vis billede 3"></button>
+
+      <button class="prik"
+              type="button"
+              aria-label="Vis billede 4"></button>
+
+      <button class="prik"
+              type="button"
+              aria-label="Vis billede 5"></button>
+
+    </div>
+
   </section>
 
 
   <!-- VORES BLOMSTER -->
+
   <section class="blomster">
 
     <h2>Vores blomster og buketter</h2>
@@ -84,6 +143,7 @@
     <div class="blomster-grid">
 
       <!-- BUKETTER -->
+
       <div class="blomster-kort">
 
         <img src="billeder/buketter.png"
@@ -94,8 +154,8 @@
 
       </div>
 
-
       <!-- PLANTER -->
+
       <div class="blomster-kort">
 
         <img src="billeder/planter.png"
@@ -106,8 +166,8 @@
 
       </div>
 
-
       <!-- DEKORATIONER -->
+
       <div class="blomster-kort">
 
         <img src="billeder/dekoration.png"
@@ -124,6 +184,7 @@
 
 
   <!-- OM OS -->
+
   <section class="om-os">
 
     <div class="om-indhold">
@@ -158,6 +219,7 @@
 
 
   <!-- KONTAKT -->
+
   <section class="kontakt" id="kontakt">
 
     <h2>Find os og kontakt os</h2>
@@ -165,6 +227,7 @@
     <div class="kontakt-grid">
 
       <!-- ADRESSE -->
+
       <div class="kontakt-kort">
 
         <i class="fa-solid fa-location-dot kontakt-ikon"
@@ -179,8 +242,8 @@
 
       </div>
 
-
       <!-- ÅBNINGSTIDER -->
+
       <div class="kontakt-kort">
 
         <i class="fa-regular fa-clock kontakt-ikon"
@@ -189,6 +252,7 @@
         <h3>Åbningstider</h3>
 
         <!-- Bekræft tiderne med ejeren -->
+
         <p>
           Mandag - fredag: 10:00 - 18:00<br>
           Lørdag: 10:00 - 15:00<br>
@@ -197,8 +261,8 @@
 
       </div>
 
-
       <!-- TELEFON -->
+
       <div class="kontakt-kort">
 
         <i class="fa-solid fa-phone kontakt-ikon"
@@ -218,6 +282,7 @@
 
 
     <!-- KONTAKTFORMULAR -->
+
     <div class="formular-område">
 
       <h3>Send os en besked</h3>
@@ -231,6 +296,7 @@
             method="post">
 
         <!-- NAVN -->
+
         <label for="navn">Dit navn</label>
 
         <input type="text"
@@ -242,6 +308,7 @@
 
 
         <!-- E-MAIL -->
+
         <label for="email">Din e-mail</label>
 
         <input type="email"
@@ -253,6 +320,7 @@
 
 
         <!-- BESKED -->
+
         <label for="besked">Din besked</label>
 
         <textarea id="besked"
@@ -263,6 +331,7 @@
 
 
         <!-- SKJULT FELT MOD SPAM -->
+
         <div class="skjult-felt" aria-hidden="true">
 
           <label for="website">Hjemmeside</label>
@@ -277,6 +346,7 @@
 
 
         <!-- SEND-KNAP -->
+
         <button type="submit"
                 class="send-knap">
 
@@ -298,9 +368,10 @@
 
 
 <!-- FOOTER -->
+
 <footer class="footer">
 
-  <img src="billeder/logotiltopbund.png"
+  <img src="billeder/nyelogo.png"
        alt="Medine's Blomster logo"
        class="footer-logo">
 
@@ -313,6 +384,7 @@
       <!-- INDSÆT BUTIKKENS RIGTIGE LINKS -->
 
       <!-- INSTAGRAM -->
+
       <a href="#" aria-label="Instagram">
 
         <i class="fa-brands fa-instagram"
@@ -320,8 +392,8 @@
 
       </a>
 
-
       <!-- FACEBOOK -->
+
       <a href="#" aria-label="Facebook">
 
         <i class="fa-brands fa-facebook-f"

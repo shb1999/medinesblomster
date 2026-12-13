@@ -1,50 +1,84 @@
+// BILLEDKARUSSEL
 
-// FIND OS HER-KNAPPEN
+const billeder = [
+    "billeder/velkommenbaggrund.png",
+    "billeder/buketter.png",
+    "billeder/planter.png",
+    "billeder/dekoration.png",
+    "billeder/butik.png"
+];
 
-const findKnap = document.getElementById("find-os-knap");
-const kontakt = document.getElementById("kontakt");
+const hero = document.querySelector(".hero");
+const prikker = document.querySelectorAll(".prik");
 
-findKnap.addEventListener("click", function () {
+let index = 0;
 
-    const mindreAnimation = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
+// Skifter billede og aktiv prik
+function visBillede(nummer) {
+    index = (nummer + billeder.length) % billeder.length;
 
-    kontakt.scrollIntoView({
-        behavior: mindreAnimation ? "auto" : "smooth"
+    hero.style.setProperty(
+        "--hero-billede",
+        `url("${billeder[index]}")`
+    );
+
+    prikker.forEach((prik, i) => {
+        prik.classList.toggle("aktiv", i === index);
+
+        if (i === index) {
+            prik.setAttribute("aria-current", "true");
+        } else {
+            prik.removeAttribute("aria-current");
+        }
     });
+}
 
+// Venstre og højre pil
+document.getElementById("forrige-billede").onclick =
+    () => visBillede(index - 1);
+
+document.getElementById("naeste-billede").onclick =
+    () => visBillede(index + 1);
+
+// Klik på prikkerne
+prikker.forEach((prik, i) => {
+    prik.onclick = () => visBillede(i);
 });
 
+// Start med første billede
+visBillede(0);
+
+// Automatisk skift hvert 4. sekund
+setInterval(() => {
+    visBillede(index + 1);
+}, 4000);
+
+// FIND OS HER-KNAPPEN
+document.getElementById("find-os-knap").onclick = () => {
+    document.getElementById("kontakt").scrollIntoView({
+        behavior: "smooth"
+    });
+};
 
 // KONTAKTFORMULAR
-
 const formular = document.getElementById("kontakt-formular");
 const statusTekst = document.getElementById("formular-status");
 const sendKnap = formular.querySelector(".send-knap");
 
 formular.addEventListener("submit", async function (event) {
-
-    // Forhindrer at browseren åbner en ny side
     event.preventDefault();
 
     statusTekst.textContent = "Sender din besked...";
     sendKnap.disabled = true;
 
-    // Henter oplysningerne fra formularen
-    const oplysninger = new FormData(formular);
-
     try {
-
-        // Sender oplysningerne til PHP
         const svar = await fetch("send.php", {
             method: "POST",
-            body: oplysninger
+            body: new FormData(formular)
         });
 
         const resultat = await svar.json();
 
-        // Viser besked til kunden
         statusTekst.textContent = resultat.message;
 
         if (resultat.ok) {
@@ -52,15 +86,10 @@ formular.addEventListener("submit", async function (event) {
         }
 
     } catch (fejl) {
-
         statusTekst.textContent =
             "Der opstod en fejl. Prøv igen senere.";
 
     } finally {
-
-        // Gør knappen aktiv igen
         sendKnap.disabled = false;
-
     }
-
 });
