@@ -1,6 +1,5 @@
 
-/* FARVER OG GENERELT DESIGN */
-
+/* Farver */
 :root {
     --beige: #F4ECE4;
     --groen: #506042;
@@ -32,9 +31,7 @@ h2 {
     font-size: 42px;
 }
 
-
-/* HEADER */
-
+/* Header */
 .header {
     text-align: center;
     background-color: var(--beige);
@@ -49,30 +46,20 @@ h2 {
     margin: auto;
 }
 
-
-/* VELKOMST OG BILLEDKARUSSEL */
-
+/* Velkomst */
 .hero {
     position: relative;
-
     min-height: 550px;
-
     --hero-billede: url("billeder/velkommenbaggrund.png");
 
     background-image:
-            linear-gradient(
-                    to right,
-                    rgba(0, 0, 0, 0.55),
-                    rgba(0, 0, 0, 0.05)
-            ),
+            linear-gradient(to right, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)),
             var(--hero-billede);
 
     background-size: cover;
     background-position: center;
-
     display: flex;
     align-items: center;
-
     padding: 70px max(8%, 65px) 90px;
 }
 
@@ -93,31 +80,22 @@ h2 {
     margin-bottom: 35px;
 }
 
-
-/* PILE TIL BILLEDKARUSSEL */
-
+/* Pile */
 .karussel-pil {
     position: absolute;
-
     top: 50%;
     transform: translateY(-50%);
-
     width: 45px;
     height: 45px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background-color: var(--beige);
     color: var(--groen);
-
     border: none;
     border-radius: 50%;
-
     font-size: 24px;
     cursor: pointer;
-
     z-index: 2;
 }
 
@@ -134,17 +112,12 @@ h2 {
     color: white;
 }
 
-
-/* PRIKKER TIL BILLEDKARUSSEL */
-
+/* Prikker */
 .karussel-prikker {
     position: absolute;
-
     bottom: 35px;
     left: 50%;
-
     transform: translateX(-50%);
-
     display: flex;
     align-items: center;
     gap: 5px;
@@ -153,34 +126,27 @@ h2 {
 .prik {
     width: 26px;
     height: 26px;
-
     background-color: transparent;
     border: none;
     border-radius: 50%;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     cursor: pointer;
 }
 
 .prik::before {
     content: "";
-
     width: 16px;
     height: 16px;
-
     background-color: var(--beige);
     border-radius: 50%;
-
     opacity: 0.65;
 }
 
 .prik.aktiv::before {
     background-color: white;
     opacity: 1;
-
     box-shadow: 0 0 0 2px var(--groen);
 }
 
@@ -188,25 +154,21 @@ h2 {
     opacity: 1;
 }
 
-
-/* FIND OS HER-KNAP */
-
+/* Find os */
 .find-knap {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 14px;
-
     background-color: var(--groen);
     color: white;
-
     border: none;
     border-radius: 40px;
     padding: 14px 28px;
-
     font-size: 18px;
     font-weight: bold;
     cursor: pointer;
+    text-decoration: none;
 }
 
 .find-knap i {
@@ -218,9 +180,6 @@ h2 {
     background-color: var(--moerk-groen);
 }
 
-
-/* FOKUSMARKERING TIL TASTATURNAVIGATION */
-
 .find-knap:focus-visible,
 .send-knap:focus-visible,
 .karussel-pil:focus-visible,
@@ -230,9 +189,7 @@ a:focus-visible {
     outline-offset: 4px;
 }
 
-
-/* BLOMSTER OG BUKETTER */
-
+/* Blomster */
 .blomster {
     text-align: center;
     padding: 55px 8% 90px;
@@ -245,7 +202,6 @@ a:focus-visible {
 .beskrivelse {
     max-width: 850px;
     margin: 0 auto 75px;
-
     font-size: 25px;
     line-height: 1.45;
 }
@@ -254,7 +210,6 @@ a:focus-visible {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 25px;
-
     max-width: 1250px;
     margin: auto;
 }
@@ -266,7 +221,6 @@ a:focus-visible {
 .blomster-kort img {
     width: 100%;
     height: 290px;
-
     object-fit: cover;
     border-radius: 35px;
     display: block;
@@ -275,21 +229,16 @@ a:focus-visible {
 .blomster-kort span {
     display: inline-block;
     position: relative;
-
     margin-top: -20px;
     padding: 10px 40px;
-
     background-color: var(--lys-beige);
     color: #111;
     border-radius: 30px;
-
     font-size: 17px;
     font-weight: bold;
 }
 
-
-/* OM MEDINE'S BLOMSTER */
-
+/* Om os */
 .om-os {
     background-color: var(--groen);
     color: white;
@@ -300,7 +249,6 @@ a:focus-visible {
     display: flex;
     align-items: center;
     gap: 55px;
-
     max-width: 1250px;
     margin: auto;
 }
@@ -308,7 +256,6 @@ a:focus-visible {
 .butik-billede {
     width: 42%;
     height: 310px;
-
     object-fit: cover;
     border-radius: 35px;
 }
@@ -334,9 +281,7 @@ a:focus-visible {
     margin-bottom: 0;
 }
 
-
-/* KONTAKT */
-
+/* Kontakt */
 .kontakt {
     background-color: var(--beige);
     text-align: center;
@@ -351,7 +296,6 @@ a:focus-visible {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 65px;
-
     max-width: 1200px;
     margin: auto;
 }
@@ -359,28 +303,18 @@ a:focus-visible {
 .kontakt-kort {
     background-color: var(--groen);
     color: white;
-
     min-height: 300px;
     padding: 35px 20px;
     border-radius: 40px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
 }
 
-
-/* KONTAKTIKONER FRA FONT AWESOME */
-
 .kontakt-ikon {
     display: block;
-
-    width: auto;
-    height: auto;
-
     font-size: 65px;
     line-height: 1;
-
     color: white;
     margin-bottom: 20px;
 }
@@ -405,9 +339,7 @@ a:focus-visible {
     text-decoration: underline;
 }
 
-
-/* KONTAKTFORMULAR */
-
+/* Kontaktformular */
 .formular-område {
     max-width: 670px;
     margin: 110px auto 0;
@@ -439,14 +371,11 @@ a:focus-visible {
 #kontakt-formular textarea {
     width: 100%;
     padding: 15px;
-
     border: 1px solid #9A9A9A;
     border-radius: 12px;
-
     background-color: white;
     color: #111;
     font: inherit;
-
     margin-bottom: 15px;
 }
 
@@ -456,14 +385,11 @@ a:focus-visible {
 
 .send-knap {
     align-self: flex-start;
-
     background-color: var(--groen);
     color: white;
-
     padding: 15px 35px;
     border: none;
     border-radius: 30px;
-
     font-size: 17px;
     font-weight: bold;
     cursor: pointer;
@@ -488,18 +414,14 @@ a:focus-visible {
     left: -9999px;
 }
 
-
-/* FOOTER */
-
+/* Footer */
 .footer {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 30px;
-
     background-color: var(--groen);
     color: white;
-
     padding: 25px 8%;
 }
 
@@ -526,20 +448,14 @@ a:focus-visible {
     gap: 20px;
 }
 
-
-/* INSTAGRAM OG FACEBOOK */
-
 .sociale-ikoner a {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 55px;
     height: 55px;
-
     background-color: #111;
     color: white;
-
     border-radius: 50%;
     text-decoration: none;
 }
@@ -552,9 +468,7 @@ a:focus-visible {
     background-color: #263723;
 }
 
-
-/* RESPONSIVT DESIGN TIL TABLET */
-
+/* Tablet */
 @media (max-width: 950px) {
 
     h2 {
@@ -565,9 +479,6 @@ a:focus-visible {
         width: 450px;
     }
 
-
-    /* VELKOMST */
-
     .hero h1 {
         font-size: 44px;
     }
@@ -575,9 +486,6 @@ a:focus-visible {
     .hero p {
         font-size: 24px;
     }
-
-
-    /* BILLEDKARUSSEL */
 
     .karussel-pil {
         width: 38px;
@@ -593,9 +501,6 @@ a:focus-visible {
         right: 12px;
     }
 
-
-    /* BLOMSTER */
-
     .beskrivelse {
         font-size: 20px;
     }
@@ -608,9 +513,6 @@ a:focus-visible {
         height: 220px;
     }
 
-
-    /* OM OS */
-
     .om-indhold {
         gap: 30px;
     }
@@ -622,9 +524,6 @@ a:focus-visible {
     .om-tekst p {
         font-size: 17px;
     }
-
-
-    /* KONTAKT */
 
     .kontakt-grid {
         gap: 20px;
@@ -643,9 +542,6 @@ a:focus-visible {
         font-size: 14px;
     }
 
-
-    /* FOOTER */
-
     .footer-logo {
         width: 300px;
     }
@@ -655,17 +551,12 @@ a:focus-visible {
     }
 }
 
-
-/* RESPONSIVT DESIGN TIL MOBIL */
-
+/* Mobil */
 @media (max-width: 650px) {
 
     h2 {
         font-size: 29px;
     }
-
-
-    /* HEADER */
 
     .header {
         padding: 20px 15px;
@@ -675,14 +566,9 @@ a:focus-visible {
         width: 300px;
     }
 
-
-    /* VELKOMST */
-
     .hero {
         min-height: 440px;
         padding: 50px 48px 80px;
-
-        background-position: center;
     }
 
     .hero h1 {
@@ -701,9 +587,6 @@ a:focus-visible {
     .find-knap i {
         font-size: 22px;
     }
-
-
-    /* BILLEDKARUSSEL */
 
     .karussel-pil {
         width: 34px;
@@ -734,9 +617,6 @@ a:focus-visible {
         height: 12px;
     }
 
-
-    /* BLOMSTER */
-
     .blomster {
         padding: 55px 6% 65px;
     }
@@ -754,9 +634,6 @@ a:focus-visible {
     .blomster-kort img {
         height: 260px;
     }
-
-
-    /* OM OS */
 
     .om-os {
         padding: 60px 6%;
@@ -780,9 +657,6 @@ a:focus-visible {
     .om-tekst p {
         font-size: 17px;
     }
-
-
-    /* KONTAKT */
 
     .kontakt {
         padding: 60px 6% 80px;
@@ -811,9 +685,6 @@ a:focus-visible {
         font-size: 17px;
     }
 
-
-    /* FORMULAR */
-
     .formular-område {
         margin-top: 75px;
     }
@@ -830,9 +701,6 @@ a:focus-visible {
         width: 100%;
         align-self: stretch;
     }
-
-
-    /* FOOTER */
 
     .footer {
         flex-direction: column;
@@ -860,9 +728,7 @@ a:focus-visible {
     }
 }
 
-
-/* EKSTRA SMÅ MOBILSKÆRME */
-
+/* Små mobiler */
 @media (max-width: 380px) {
 
     .hero h1 {
@@ -884,11 +750,7 @@ a:focus-visible {
     }
 }
 
-
-/* MINDRE ANIMATION HVIS BRUGEREN ØNSKER DET */
-
 @media (prefers-reduced-motion: reduce) {
-
     html {
         scroll-behavior: auto;
     }

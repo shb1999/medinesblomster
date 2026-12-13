@@ -8,26 +8,20 @@
 
   <title>Medine's Blomster</title>
 
-  <meta name="description"
-        content="Medine's Blomster - din lokale blomsterbutik i Lillerød.">
+  <meta name="description" content="Medine's Blomster - din lokale blomsterbutik i Lillerød.">
 
-  <!-- FONT AWESOME IKONBIBLIOTEK -->
+  <link rel="preload" as="image" href="billeder/velkommenbaggrund.png">
 
-  <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
-  <!-- VORES CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 
   <link rel="stylesheet" href="style.css">
-
-  <!-- VORES JAVASCRIPT -->
 
   <script src="script.js" defer></script>
 </head>
 
 <body>
 
-<!-- HEADER -->
+<!-- Header -->
 
 <header class="header">
 
@@ -39,67 +33,45 @@
 
 <main>
 
-  <!-- VELKOMST OG BILLEDKARUSSEL -->
+  <!-- Velkomst og billedkarrusel -->
 
-  <section class="hero" aria-label="Velkomst og billedkarussel">
-
-    <!-- VENSTRE PIL -->
+  <section class="hero" aria-label="Velkomst og billedkarrusel">
 
     <button class="karussel-pil forrige"
             id="forrige-billede"
             type="button"
             aria-label="Forrige billede">
 
-      <i class="fa-solid fa-arrow-left"
-         aria-hidden="true"></i>
+      <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
 
     </button>
 
-    <!-- VELKOMSTTEKST -->
-
     <div class="hero-tekst">
 
-      <h1>
-        Velkommen til<br>
-        Medine's Blomster
-      </h1>
+      <h1>Velkommen til<br>Medine's Blomster</h1>
 
-      <p>
-        Din lokale blomsterbutik<br>
-        i Lillerød
-      </p>
+      <p>Din lokale blomsterbutik<br>i Lillerød</p>
 
-      <!-- KNAP DER SCROLLER TIL KONTAKT -->
+      <a class="find-knap" href="#kontakt">
 
-      <button class="find-knap"
-              id="find-os-knap"
-              type="button">
-
-        <i class="fa-solid fa-location-dot"
-           aria-hidden="true"></i>
+        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
 
         Find os her
 
-        <i class="fa-solid fa-arrow-down"
-           aria-hidden="true"></i>
+        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
 
-      </button>
+      </a>
 
     </div>
-
-    <!-- HØJRE PIL -->
 
     <button class="karussel-pil naeste"
             id="naeste-billede"
             type="button"
             aria-label="Næste billede">
 
-      <i class="fa-solid fa-arrow-right"
-         aria-hidden="true"></i>
+      <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
 
     </button>
-
-    <!-- PRIKKER TIL BILLEDKARUSSEL -->
 
     <div class="karussel-prikker">
 
@@ -128,8 +100,7 @@
 
   </section>
 
-
-  <!-- VORES BLOMSTER -->
+  <!-- Blomster og buketter -->
 
   <section class="blomster">
 
@@ -142,37 +113,34 @@
 
     <div class="blomster-grid">
 
-      <!-- BUKETTER -->
-
       <div class="blomster-kort">
 
         <img src="billeder/buketter.png"
              alt="Blomsterbuketter"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
 
         <span>Buketter</span>
 
       </div>
 
-      <!-- PLANTER -->
-
       <div class="blomster-kort">
 
         <img src="billeder/planter.png"
              alt="Planter"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
 
         <span>Planter</span>
 
       </div>
 
-      <!-- DEKORATIONER -->
-
       <div class="blomster-kort">
 
         <img src="billeder/dekoration.png"
              alt="Blomsterdekorationer"
-             loading="lazy">
+             loading="lazy"
+             decoding="async">
 
         <span>Dekorationer</span>
 
@@ -182,8 +150,7 @@
 
   </section>
 
-
-  <!-- OM OS -->
+  <!-- Om os -->
 
   <section class="om-os">
 
@@ -192,7 +159,8 @@
       <img src="billeder/butik.png"
            alt="Medine's Blomster butik"
            class="butik-billede"
-           loading="lazy">
+           loading="lazy"
+           decoding="async">
 
       <div class="om-tekst">
 
@@ -217,16 +185,13 @@
 
   </section>
 
-
-  <!-- KONTAKT -->
+  <!-- Kontakt -->
 
   <section class="kontakt" id="kontakt">
 
     <h2>Find os og kontakt os</h2>
 
     <div class="kontakt-grid">
-
-      <!-- ADRESSE -->
 
       <div class="kontakt-kort">
 
@@ -242,16 +207,12 @@
 
       </div>
 
-      <!-- ÅBNINGSTIDER -->
-
       <div class="kontakt-kort">
 
         <i class="fa-regular fa-clock kontakt-ikon"
            aria-hidden="true"></i>
 
         <h3>Åbningstider</h3>
-
-        <!-- Bekræft tiderne med ejeren -->
 
         <p>
           Mandag - fredag: 10:00 - 18:00<br>
@@ -260,8 +221,6 @@
         </p>
 
       </div>
-
-      <!-- TELEFON -->
 
       <div class="kontakt-kort">
 
@@ -280,22 +239,15 @@
 
     </div>
 
-
-    <!-- KONTAKTFORMULAR -->
+    <!-- Kontaktformular -->
 
     <div class="formular-område">
 
       <h3>Send os en besked</h3>
 
-      <p>
-        Har du spørgsmål? Skriv til os her.
-      </p>
+      <p>Har du spørgsmål? Skriv til os her.</p>
 
-      <form id="kontakt-formular"
-            action="send.php"
-            method="post">
-
-        <!-- NAVN -->
+      <form id="kontakt-formular" action="send.php" method="post">
 
         <label for="navn">Dit navn</label>
 
@@ -306,9 +258,6 @@
                autocomplete="name"
                required>
 
-
-        <!-- E-MAIL -->
-
         <label for="email">Din e-mail</label>
 
         <input type="email"
@@ -318,9 +267,6 @@
                autocomplete="email"
                required>
 
-
-        <!-- BESKED -->
-
         <label for="besked">Din besked</label>
 
         <textarea id="besked"
@@ -328,9 +274,6 @@
                   rows="5"
                   maxlength="3000"
                   required></textarea>
-
-
-        <!-- SKJULT FELT MOD SPAM -->
 
         <div class="skjult-felt" aria-hidden="true">
 
@@ -344,19 +287,11 @@
 
         </div>
 
-
-        <!-- SEND-KNAP -->
-
-        <button type="submit"
-                class="send-knap">
-
+        <button type="submit" class="send-knap">
           Send besked
-
         </button>
 
-        <p id="formular-status"
-           role="status"
-           aria-live="polite"></p>
+        <p id="formular-status" role="status" aria-live="polite"></p>
 
       </form>
 
@@ -366,14 +301,15 @@
 
 </main>
 
-
-<!-- FOOTER -->
+<!-- Footer -->
 
 <footer class="footer">
 
   <img src="billeder/nyelogo.png"
        alt="Medine's Blomster logo"
-       class="footer-logo">
+       class="footer-logo"
+       loading="lazy"
+       decoding="async">
 
   <div class="sociale-medier">
 
@@ -381,18 +317,12 @@
 
     <div class="sociale-ikoner">
 
-      <!-- INDSÆT BUTIKKENS RIGTIGE LINKS -->
-
-      <!-- INSTAGRAM -->
-
       <a href="#" aria-label="Instagram">
 
         <i class="fa-brands fa-instagram"
            aria-hidden="true"></i>
 
       </a>
-
-      <!-- FACEBOOK -->
 
       <a href="#" aria-label="Facebook">
 
@@ -408,4 +338,5 @@
 </footer>
 
 </body>
+
 </html>

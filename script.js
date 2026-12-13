@@ -1,4 +1,5 @@
-// BILLEDKARUSSEL
+
+// Billedkarrusel
 
 const billeder = [
     "billeder/velkommenbaggrund.png",
@@ -12,67 +13,99 @@ const hero = document.querySelector(".hero");
 const prikker = document.querySelectorAll(".prik");
 
 let index = 0;
+let billedskift = 0;
+let indlaeser = false;
 
-// Skifter billede og aktiv prik
 function visBillede(nummer) {
+
     index = (nummer + billeder.length) % billeder.length;
 
-    hero.style.setProperty(
-        "--hero-billede",
-        `url("${billeder[index]}")`
-    );
+    const skift = ++billedskift;
+    indlaeser = true;
 
-    prikker.forEach((prik, i) => {
-        prik.classList.toggle("aktiv", i === index);
+    const billede = new Image();
+    billede.src = billeder[index];
 
-        if (i === index) {
-            prik.setAttribute("aria-current", "true");
-        } else {
-            prik.removeAttribute("aria-current");
+    billede.decode().then(() => {
+
+        if (skift !== billedskift) return;
+
+        hero.style.setProperty("--hero-billede", `url("${billede.src}")`);
+
+        prikker.forEach((prik, i) => {
+
+            prik.classList.toggle("aktiv", i === index);
+
+            if (i === index) {
+                prik.setAttribute("aria-current", "true");
+            } else {
+                prik.removeAttribute("aria-current");
+            }
+
+        });
+
+    }).catch(() => {
+        // Beholder det nuværende billede
+    }).finally(() => {
+
+        if (skift === billedskift) {
+            indlaeser = false;
         }
+
     });
+
 }
 
-// Venstre og højre pil
-document.getElementById("forrige-billede").onclick =
-    () => visBillede(index - 1);
+// Pile
 
-document.getElementById("naeste-billede").onclick =
-    () => visBillede(index + 1);
+document.getElementById("forrige-billede").onclick = () => {
+    visBillede(index - 1);
+};
 
-// Klik på prikkerne
+document.getElementById("naeste-billede").onclick = () => {
+    visBillede(index + 1);
+};
+
+// Prikker
+
 prikker.forEach((prik, i) => {
     prik.onclick = () => visBillede(i);
 });
 
-// Start med første billede
-visBillede(0);
+// Automatisk billedskift
 
-// Automatisk skift hvert 4. sekund
-setInterval(() => {
-    visBillede(index + 1);
-}, 4000);
+window.addEventListener("load", () => {
 
-// FIND OS HER-KNAPPEN
-document.getElementById("find-os-knap").onclick = () => {
-    document.getElementById("kontakt").scrollIntoView({
-        behavior: "smooth"
-    });
-};
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
 
-// KONTAKTFORMULAR
+        setInterval(() => {
+
+            if (!document.hidden && !indlaeser) {
+                visBillede(index + 1);
+            }
+
+        }, 4000);
+
+    }
+
+});
+
+// Kontaktformular
+
 const formular = document.getElementById("kontakt-formular");
 const statusTekst = document.getElementById("formular-status");
 const sendKnap = formular.querySelector(".send-knap");
 
-formular.addEventListener("submit", async function (event) {
+formular.addEventListener("submit", async (event) => {
+
     event.preventDefault();
 
-    statusTekst.textContent = "Sender din besked...";
     sendKnap.disabled = true;
+    statusTekst.textContent = "Sender din besked...";
 
     try {
-        const svar = await fetch("send.php", {
+
+        const svar = await fetch(formular.action, {
             method: "POST",
             body: new FormData(formular)
         });
@@ -81,15 +114,18 @@ formular.addEventListener("submit", async function (event) {
 
         statusTekst.textContent = resultat.message;
 
-        if (resultat.ok) {
+        if (svar.ok && resultat.ok) {
             formular.reset();
         }
 
     } catch (fejl) {
-        statusTekst.textContent =
-            "Der opstod en fejl. Prøv igen senere.";
+
+        statusTekst.textContent = "Der opstod en fejl. Prøv igen senere.";
 
     } finally {
+
         sendKnap.disabled = false;
+
     }
+
 });
