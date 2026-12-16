@@ -6,14 +6,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>Medine's Blomster</title>
-
-  <meta name="description" content="Medine's Blomster - din lokale blomsterbutik i Lillerød.">
+  <title>Medine's Blomster | Blomsterbutik i Allerød</title>
+  <meta name="description" content="Medine's Blomster er din lokale blomsterbutik i Lillerød og Allerød med friske blomster, buketter, planter og dekorationer.">
 
   <link rel="preload" as="image" href="billeder/velkommenbaggrund.png">
-
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
-
   <link rel="stylesheet" href="style.css">
 
   <script src="script.js" defer></script>
@@ -25,25 +22,37 @@
 
 <header class="header">
 
-  <img src="billeder/nyelogo.png"
-       alt="Medine's Blomster logo"
-       class="logo">
+  <a href="index.html">
+    <img src="billeder/nyelogo.png" alt="Medine's Blomster" class="logo">
+  </a>
+
+  <nav class="navigation" id="navigation">
+    <a href="index.html" aria-current="page">Forside</a>
+    <a href="om-os.html">Om os</a>
+    <a href="kontakt.html">Kontakt</a>
+  </nav>
+
+  <a class="wolt-knap" href="https://wolt.com/da/dnk/alleroed/venue/medines-blomster">
+    <span class="wolt-logo">Wolt</span>
+    <span>Vi leverer via Wolt</span>
+  </a>
+
+  <button class="burger" id="burger" type="button" aria-label="Åbn menu" aria-controls="navigation" aria-expanded="false">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
 
 </header>
 
 <main>
 
-  <!-- Velkomst og billedkarrusel -->
+  <!-- Billedkarrusel -->
 
   <section class="hero" aria-label="Velkomst og billedkarrusel">
 
-    <button class="karussel-pil forrige"
-            id="forrige-billede"
-            type="button"
-            aria-label="Forrige billede">
-
+    <button class="karussel-pil forrige" id="forrige-billede" type="button" aria-label="Forrige billede">
       <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
-
     </button>
 
     <div class="hero-tekst">
@@ -53,48 +62,24 @@
       <p>Din lokale blomsterbutik<br>i Lillerød</p>
 
       <a class="find-knap" href="#kontakt">
-
         <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
-
         Find os her
-
         <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
-
       </a>
 
     </div>
 
-    <button class="karussel-pil naeste"
-            id="naeste-billede"
-            type="button"
-            aria-label="Næste billede">
-
+    <button class="karussel-pil naeste" id="naeste-billede" type="button" aria-label="Næste billede">
       <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-
     </button>
 
     <div class="karussel-prikker">
 
-      <button class="prik aktiv"
-              type="button"
-              aria-label="Vis billede 1"
-              aria-current="true"></button>
-
-      <button class="prik"
-              type="button"
-              aria-label="Vis billede 2"></button>
-
-      <button class="prik"
-              type="button"
-              aria-label="Vis billede 3"></button>
-
-      <button class="prik"
-              type="button"
-              aria-label="Vis billede 4"></button>
-
-      <button class="prik"
-              type="button"
-              aria-label="Vis billede 5"></button>
+      <button class="prik aktiv" type="button" aria-label="Vis billede 1" aria-current="true"></button>
+      <button class="prik" type="button" aria-label="Vis billede 2"></button>
+      <button class="prik" type="button" aria-label="Vis billede 3"></button>
+      <button class="prik" type="button" aria-label="Vis billede 4"></button>
+      <button class="prik" type="button" aria-label="Vis billede 5"></button>
 
     </div>
 
@@ -114,78 +99,25 @@
     <div class="blomster-grid">
 
       <div class="blomster-kort">
-
-        <img src="billeder/buketter.png"
-             alt="Blomsterbuketter"
-             loading="lazy"
-             decoding="async">
-
+        <img src="billeder/buketter.png" alt="Blomsterbuketter hos Medine's Blomster" loading="lazy">
         <span>Buketter</span>
-
       </div>
 
       <div class="blomster-kort">
-
-        <img src="billeder/planter.png"
-             alt="Planter"
-             loading="lazy"
-             decoding="async">
-
+        <img src="billeder/planter.png" alt="Planter hos Medine's Blomster" loading="lazy">
         <span>Planter</span>
-
       </div>
 
       <div class="blomster-kort">
-
-        <img src="billeder/dekoration.png"
-             alt="Blomsterdekorationer"
-             loading="lazy"
-             decoding="async">
-
+        <img src="billeder/dekoration.png" alt="Blomsterdekorationer" loading="lazy">
         <span>Dekorationer</span>
-
       </div>
 
     </div>
 
   </section>
 
-  <!-- Om os -->
-
-  <section class="om-os">
-
-    <div class="om-indhold">
-
-      <img src="billeder/butik.png"
-           alt="Medine's Blomster butik"
-           class="butik-billede"
-           loading="lazy"
-           decoding="async">
-
-      <div class="om-tekst">
-
-        <h2>Om Medine's Blomster</h2>
-
-        <p>
-          Medine's Blomster er en lokal og personlig
-          blomsterbutik i Lillerød, hvor vi sætter
-          faglighed, kreativitet og god service
-          i højsædet.
-        </p>
-
-        <p>
-          Vi binder buketter, laver dekorationer
-          og hjælper dig med blomster til både
-          hverdag og livets store begivenheder.
-        </p>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- Kontakt -->
+  <!-- Kontaktoplysninger -->
 
   <section class="kontakt" id="kontakt">
 
@@ -195,22 +127,17 @@
 
       <div class="kontakt-kort">
 
-        <i class="fa-solid fa-location-dot kontakt-ikon"
-           aria-hidden="true"></i>
+        <i class="fa-solid fa-location-dot kontakt-ikon" aria-hidden="true"></i>
 
         <h3>Adresse</h3>
 
-        <p>
-          Birkevej 1<br>
-          3450 Allerød
-        </p>
+        <p>Birkevej 1<br>3450 Allerød</p>
 
       </div>
 
       <div class="kontakt-kort">
 
-        <i class="fa-regular fa-clock kontakt-ikon"
-           aria-hidden="true"></i>
+        <i class="fa-regular fa-clock kontakt-ikon" aria-hidden="true"></i>
 
         <h3>Åbningstider</h3>
 
@@ -224,76 +151,15 @@
 
       <div class="kontakt-kort">
 
-        <i class="fa-solid fa-phone kontakt-ikon"
-           aria-hidden="true"></i>
+        <i class="fa-solid fa-phone kontakt-ikon" aria-hidden="true"></i>
 
         <h3>Kontakt</h3>
 
         <p>
-          <a href="tel:+4523263836">
-            Tlf: 23 26 38 36
-          </a>
+          <a href="tel:+4523263836">Tlf.: 23 26 38 36</a>
         </p>
 
       </div>
-
-    </div>
-
-    <!-- Kontaktformular -->
-
-    <div class="formular-område">
-
-      <h3>Send os en besked</h3>
-
-      <p>Har du spørgsmål? Skriv til os her.</p>
-
-      <form id="kontakt-formular" action="send.php" method="post">
-
-        <label for="navn">Dit navn</label>
-
-        <input type="text"
-               id="navn"
-               name="navn"
-               maxlength="100"
-               autocomplete="name"
-               required>
-
-        <label for="email">Din e-mail</label>
-
-        <input type="email"
-               id="email"
-               name="email"
-               maxlength="254"
-               autocomplete="email"
-               required>
-
-        <label for="besked">Din besked</label>
-
-        <textarea id="besked"
-                  name="besked"
-                  rows="5"
-                  maxlength="3000"
-                  required></textarea>
-
-        <div class="skjult-felt" aria-hidden="true">
-
-          <label for="website">Hjemmeside</label>
-
-          <input type="text"
-                 id="website"
-                 name="website"
-                 tabindex="-1"
-                 autocomplete="off">
-
-        </div>
-
-        <button type="submit" class="send-knap">
-          Send besked
-        </button>
-
-        <p id="formular-status" role="status" aria-live="polite"></p>
-
-      </form>
 
     </div>
 
@@ -305,11 +171,9 @@
 
 <footer class="footer">
 
-  <img src="billeder/nyelogo.png"
-       alt="Medine's Blomster logo"
-       class="footer-logo"
-       loading="lazy"
-       decoding="async">
+  <a href="index.html">
+    <img src="billeder/nyelogo.png" alt="Medine's Blomster" class="footer-logo">
+  </a>
 
   <div class="sociale-medier">
 
@@ -318,17 +182,11 @@
     <div class="sociale-ikoner">
 
       <a href="#" aria-label="Instagram">
-
-        <i class="fa-brands fa-instagram"
-           aria-hidden="true"></i>
-
+        <i class="fa-brands fa-instagram" aria-hidden="true"></i>
       </a>
 
       <a href="#" aria-label="Facebook">
-
-        <i class="fa-brands fa-facebook-f"
-           aria-hidden="true"></i>
-
+        <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
       </a>
 
     </div>
@@ -338,5 +196,4 @@
 </footer>
 
 </body>
-
 </html>

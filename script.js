@@ -1,131 +1,153 @@
 
+// Burgermenu
+
+const burger = document.getElementById("burger");
+const navigation = document.getElementById("navigation");
+
+burger.addEventListener("click", () => {
+
+    const aaben = navigation.classList.toggle("aaben");
+
+    burger.setAttribute("aria-expanded", aaben);
+    burger.setAttribute("aria-label", aaben ? "Luk menu" : "Åbn menu");
+
+});
+
+
 // Billedkarrusel
 
-const billeder = [
-    "billeder/velkommenbaggrund.png",
-    "billeder/buketter.png",
-    "billeder/planter.png",
-    "billeder/dekoration.png",
-    "billeder/butik.png"
-];
-
 const hero = document.querySelector(".hero");
-const prikker = document.querySelectorAll(".prik");
 
-let index = 0;
-let billedskift = 0;
-let indlaeser = false;
+if (hero) {
 
-function visBillede(nummer) {
+    const billeder = [
+        "billeder/produkterkarrusel.png",
+        "billeder/butik.png",
+        "billeder/buketter.png",
+        "billeder/planter.png",
+        "billeder/dekoration.png"
+    ];
 
-    index = (nummer + billeder.length) % billeder.length;
+    const prikker = document.querySelectorAll(".prik");
 
-    const skift = ++billedskift;
-    indlaeser = true;
+    let index = 0;
+    let indlaeser = false;
 
-    const billede = new Image();
-    billede.src = billeder[index];
+    function visBillede(nummer) {
 
-    billede.decode().then(() => {
+        if (indlaeser) return;
 
-        if (skift !== billedskift) return;
+        const nytIndex = (nummer + billeder.length) % billeder.length;
 
-        hero.style.setProperty("--hero-billede", `url("${billede.src}")`);
+        const billede = new Image();
 
-        prikker.forEach((prik, i) => {
+        indlaeser = true;
 
-            prik.classList.toggle("aktiv", i === index);
+        billede.onload = () => {
 
-            if (i === index) {
-                prik.setAttribute("aria-current", "true");
-            } else {
-                prik.removeAttribute("aria-current");
-            }
+            index = nytIndex;
 
-        });
+            hero.style.setProperty(
+                "--hero-billede",
+                `url("${billeder[index]}")`
+            );
 
-    }).catch(() => {
-        // Beholder det nuværende billede
-    }).finally(() => {
+            prikker.forEach((prik, i) => {
 
-        if (skift === billedskift) {
+                prik.classList.toggle("aktiv", i === index);
+
+                if (i === index) {
+                    prik.setAttribute("aria-current", "true");
+                } else {
+                    prik.removeAttribute("aria-current");
+                }
+
+            });
+
             indlaeser = false;
+
+        };
+
+        billede.onerror = () => {
+            indlaeser = false;
+        };
+
+        billede.src = billeder[nytIndex];
+
+    }
+
+    document.getElementById("forrige-billede").onclick = () => {
+        visBillede(index - 1);
+    };
+
+    document.getElementById("naeste-billede").onclick = () => {
+        visBillede(index + 1);
+    };
+
+    prikker.forEach((prik, i) => {
+        prik.onclick = () => visBillede(i);
+    });
+
+    window.addEventListener("load", () => {
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+
+            setInterval(() => {
+
+                if (!document.hidden) {
+                    visBillede(index + 1);
+                }
+
+            }, 4000);
+
         }
 
     });
 
 }
 
-// Pile
-
-document.getElementById("forrige-billede").onclick = () => {
-    visBillede(index - 1);
-};
-
-document.getElementById("naeste-billede").onclick = () => {
-    visBillede(index + 1);
-};
-
-// Prikker
-
-prikker.forEach((prik, i) => {
-    prik.onclick = () => visBillede(i);
-});
-
-// Automatisk billedskift
-
-window.addEventListener("load", () => {
-
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
-        setInterval(() => {
-
-            if (!document.hidden && !indlaeser) {
-                visBillede(index + 1);
-            }
-
-        }, 4000);
-
-    }
-
-});
 
 // Kontaktformular
 
 const formular = document.getElementById("kontakt-formular");
-const statusTekst = document.getElementById("formular-status");
-const sendKnap = formular.querySelector(".send-knap");
 
-formular.addEventListener("submit", async (event) => {
+if (formular) {
 
-    event.preventDefault();
+    const statusTekst = document.getElementById("formular-status");
+    const sendKnap = formular.querySelector(".send-knap");
 
-    sendKnap.disabled = true;
-    statusTekst.textContent = "Sender din besked...";
+    formular.addEventListener("submit", async (event) => {
 
-    try {
+        event.preventDefault();
 
-        const svar = await fetch(formular.action, {
-            method: "POST",
-            body: new FormData(formular)
-        });
+        sendKnap.disabled = true;
+        statusTekst.textContent = "Sender din besked...";
 
-        const resultat = await svar.json();
+        try {
 
-        statusTekst.textContent = resultat.message;
+            const svar = await fetch(formular.action, {
+                method: "POST",
+                body: new FormData(formular)
+            });
 
-        if (svar.ok && resultat.ok) {
-            formular.reset();
+            const resultat = await svar.json();
+
+            statusTekst.textContent = resultat.message;
+
+            if (svar.ok && resultat.ok) {
+                formular.reset();
+            }
+
+        } catch (fejl) {
+
+            statusTekst.textContent = "Der opstod en fejl. Prøv igen senere.";
+
+        } finally {
+
+            sendKnap.disabled = false;
+
         }
 
-    } catch (fejl) {
+    });
 
-        statusTekst.textContent = "Der opstod en fejl. Prøv igen senere.";
-
-    } finally {
-
-        sendKnap.disabled = false;
-
-    }
-
-});
+}
