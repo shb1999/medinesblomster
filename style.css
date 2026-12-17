@@ -1,4 +1,3 @@
-
 /* Farver */
 
 :root {
@@ -164,9 +163,9 @@ textarea:focus-visible {
             linear-gradient(to right, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.05)),
             var(--hero-billede);
 
-    background-color: var(--groen);
-    background-size: cover;
+    background-size: cover, 100% 100%;
     background-position: center;
+    background-repeat: no-repeat;
 
     display: flex;
     align-items: center;

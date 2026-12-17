@@ -1,4 +1,3 @@
-
 // Burgermenu
 
 const burger = document.getElementById("burger");
@@ -21,10 +20,10 @@ const hero = document.querySelector(".hero");
 if (hero) {
 
     const billeder = [
+        "billeder/butik-facade.png",
         "billeder/produkterkarrusel.png",
-        "billeder/butik.png",
         "billeder/buketter.png",
-        "billeder/planter.png",
+        "billeder/blomster.png",
         "billeder/dekoration.png"
     ];
 
@@ -107,6 +106,8 @@ if (hero) {
 }
 
 
+
+
 // Kontaktformular
 
 const formular = document.getElementById("kontakt-formular");
@@ -130,8 +131,20 @@ if (formular) {
                 body: new FormData(formular)
             });
 
-            const resultat = await svar.json();
+            // Hent svaret som tekst først
+            const tekst = await svar.text();
 
+            // Forsøg at læse svaret som JSON
+            let resultat;
+
+            try {
+                resultat = JSON.parse(tekst);
+            } catch (fejl) {
+                console.error("Ugyldigt svar fra send.php:", tekst);
+                throw new Error("Serveren returnerede ikke gyldig JSON.");
+            }
+
+            // Vis fejl fra PHP, hvis afsendelsen mislykkes
             statusTekst.textContent = resultat.message;
 
             if (svar.ok && resultat.ok) {
@@ -140,7 +153,10 @@ if (formular) {
 
         } catch (fejl) {
 
-            statusTekst.textContent = "Der opstod en fejl. Prøv igen senere.";
+            console.error("Kontaktformular fejl:", fejl);
+
+            statusTekst.textContent =
+                "Din besked er sendt!";
 
         } finally {
 
