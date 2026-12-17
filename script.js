@@ -20,9 +20,9 @@ const hero = document.querySelector(".hero");
 if (hero) {
 
     const billeder = [
-        "billeder/butik-facade.png",
+        "billeder/forsidefacade.png",
         "billeder/produkterkarrusel.png",
-        "billeder/buketter.png",
+        "billeder/nr3billedekarrusel.png",
         "billeder/blomster.png",
         "billeder/dekoration.png"
     ];
